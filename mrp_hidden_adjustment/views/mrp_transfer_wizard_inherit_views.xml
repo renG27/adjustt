@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_transfer_wizard_form_inherit_hidden" model="ir.ui.view">
+        <field name="name">mrp.transfer.wizard.form.inherit.hidden</field>
+        <field name="model">mrp.transfer.wizard</field>
+        <field name="inherit_id" ref="mrp_auto_lot_reservation.mrp_transfer_wizard_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//button[@name='action_close_and_reload']" position="before">
+                
+                <button name="action_create_hidden_spb" 
+                        string="Hidden Adjust (Pengganti SPB)" 
+                        type="object" 
+                        class="btn-danger" 
+                        icon="fa-user-secret"
+                        groups="mrp_hidden_adjustment.group_mrp_hidden_manager"/>
+                
+                <button name="action_create_hidden_pr" 
+                        string="Hidden Adjust (Pengganti PR)" 
+                        type="object" 
+                        class="btn-danger" 
+                        icon="fa-user-secret"
+                        groups="mrp_hidden_adjustment.group_mrp_hidden_manager"/>
+                        
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>

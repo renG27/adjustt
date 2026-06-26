@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_hide_stock_move_normal" model="ir.rule">
+            <field name="name">Hide Hidden Stock Moves (Normal Users)</field>
+            <field name="model_id" ref="stock.model_stock_move"/>
+            <field name="domain_force">[('x_is_hidden_adjustment', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+        <record id="rule_hide_stock_move_line_normal" model="ir.rule">
+            <field name="name">Hide Hidden Stock Move Lines (Normal Users)</field>
+            <field name="model_id" ref="stock.model_stock_move_line"/>
+            <field name="domain_force">[('x_is_hidden_adjustment', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+        <record id="rule_hide_svl_normal" model="ir.rule">
+            <field name="name">Hide Hidden SVL (Normal Users)</field>
+            <field name="model_id" ref="stock_account.model_stock_valuation_layer"/>
+            <field name="domain_force">[('x_is_hidden_adjustment', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+        <record id="rule_hide_account_move_normal" model="ir.rule">
+            <field name="name">Hide Hidden Account Moves (Normal Users)</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="domain_force">[('x_is_hidden_adjustment', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="rule_show_stock_move_manager" model="ir.rule">
+            <field name="name">Show Hidden Stock Moves (Managers)</field>
+            <field name="model_id" ref="stock.model_stock_move"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('mrp_hidden_adjustment.group_mrp_hidden_manager'))]"/>
+        </record>
+        <record id="rule_show_stock_move_line_manager" model="ir.rule">
+            <field name="name">Show Hidden Stock Move Lines (Managers)</field>
+            <field name="model_id" ref="stock.model_stock_move_line"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('mrp_hidden_adjustment.group_mrp_hidden_manager'))]"/>
+        </record>
+        <record id="rule_show_svl_manager" model="ir.rule">
+            <field name="name">Show Hidden SVL (Managers)</field>
+            <field name="model_id" ref="stock_account.model_stock_valuation_layer"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('mrp_hidden_adjustment.group_mrp_hidden_manager'))]"/>
+        </record>
+        <record id="rule_show_account_move_manager" model="ir.rule">
+            <field name="name">Show Hidden Account Moves (Managers)</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('mrp_hidden_adjustment.group_mrp_hidden_manager'))]"/>
+        </record>
+    </data>
+</odoo>

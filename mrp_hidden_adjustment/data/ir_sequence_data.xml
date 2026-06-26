@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_mrp_hidden_adjustment" model="ir.sequence">
+            <field name="name">MRP Hidden WIP Adjustment</field>
+            <field name="code">mrp.hidden.adjustment</field>
+            <field name="prefix">WIP/HIDDEN/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_mrp_hidden_sn" model="ir.sequence">
+            <field name="name">MRP Hidden Serial Number</field>
+            <field name="code">mrp.hidden.sn</field>
+            <field name="prefix">SN/HWIP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>
